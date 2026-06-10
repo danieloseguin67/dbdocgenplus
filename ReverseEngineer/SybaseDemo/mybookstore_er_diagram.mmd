@@ -1,0 +1,44 @@
+erDiagram
+    books {
+        int book_id PK
+        varchar title
+        varchar author
+        varchar isbn
+        numeric price
+        int stock_qty
+        varchar category
+    }
+    order_items {
+        int order_item_id PK
+        int order_id FK
+        int book_id FK
+        int quantity
+        numeric unit_price
+    }
+    orders {
+        int order_id PK
+        int user_id FK
+        datetime order_date
+        varchar status
+        numeric total_amount
+    }
+    payments {
+        int payment_id PK
+        int order_id FK
+        datetime payment_date
+        numeric amount
+        varchar payment_method
+        varchar status
+    }
+    users {
+        int user_id PK
+        varchar username
+        varchar email
+        varchar first_name
+        varchar last_name
+        datetime created_date
+    }
+    order_items }o--|| orders : has
+    order_items }o--|| books : has
+    orders }o--|| users : has
+    payments }o--|| orders : has

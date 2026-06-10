@@ -1,0 +1,62 @@
+erDiagram
+    books {
+        bigint id PK
+        varchar title
+        varchar author
+        varchar genre
+        nvarchar description
+        decimal price
+        int stock_quantity
+        varchar image_url
+        varchar isbn
+        int published_year
+        bit featured
+        datetime created_at
+    }
+    order_items {
+        bigint id PK
+        bigint order_id FK
+        bigint book_id FK
+        int quantity
+        decimal unit_price
+    }
+    orders {
+        bigint id PK
+        bigint user_id FK
+        varchar status
+        decimal total_amount
+        varchar shipping_name
+        varchar shipping_address
+        varchar shipping_city
+        varchar shipping_state
+        varchar shipping_zip
+        varchar shipping_country
+        datetime created_at
+        datetime updated_at
+    }
+    payments {
+        bigint id PK
+        bigint order_id FK
+        varchar stripe_payment_intent_id
+        decimal amount
+        varchar currency
+        varchar status
+        datetime created_at
+        datetime updated_at
+    }
+    users {
+        bigint id PK
+        varchar email
+        varchar password_hash
+        varchar first_name
+        varchar last_name
+        varchar role
+        varchar reset_token
+        datetime reset_token_expiry
+        datetime created_at
+        datetime updated_at
+    }
+    order_items }o--|| books : has
+    order_items }o--|| orders : has
+    orders }o--|| users : has
+    payments }o--|| orders : has

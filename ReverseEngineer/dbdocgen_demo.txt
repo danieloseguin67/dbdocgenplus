@@ -1,0 +1,16 @@
+environment 
+https://orgb9822d99.crm3.dynamics.com/
+
+client 
+d1e190b0-b4b7-4153-9e2d-178e83661868
+
+secret id: 
+<REDACTED>
+
+client secret:
+<REDACTED>
+
+tenant: 
+<REDACTED>
+
+
